@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puntavacation Tours</title>
+    <link rel="icon" type="image/png" href="vacation.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#050C17',
+                            900: '#0A192F',
+                            800: '#112240',
+                            700: '#1D3557'
+                        },
+                        caribbean: {
+                            400: '#22E4E5',
+                            500: '#00D2D3',
+                            600: '#00A8A9'
+                        },
+                        sunset: {
+                            400: '#FECA57',
+                            500: '#FF9F43',
+                            600: '#EE5253'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Effects */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 210, 211, 0.4); }
+            50% { box-shadow: 0 0 35px rgba(255, 159, 67, 0.7); }
+        }
+        @keyframes whatsappPulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        .animate-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+        .animate-wa {
+            animation: whatsappPulse 2.2s infinite;
+        }
+        .sunset-text {
+            background: linear-gradient(135deg, #FECA57 0%, #FF9F43 50%, #EE5253 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .sunset-bg {
+            background: linear-gradient(135deg, #FECA57 0%, #FF9F43 50%, #EE5253 100%);
+        }
+        .glass-card {
+            background: rgba(17, 34, 64, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 210, 211, 0.2);
+        }
+        .tour-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .tour-card:hover {
+            transform: translateY(-10px);
+            border-color: #00D2D3;
+            box-shadow: 0 20px 40px -15px rgba(0, 210, 211, 0.35);
+        }
+        /* Hide scrollbar for category pills on mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-navy-900 text-white font-sans antialiased overflow-x-hidden selection:bg-caribbean-500 selection:text-navy-900">
+
+    <!-- ==================== NAVBAR ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-navy-950/90 backdrop-blur-md border-b border-caribbean-500/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand & Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="relative w-14 h-14 rounded-full overflow-hidden bg-black border-2 border-caribbean-500 shadow-lg group-hover:scale-105 transition-transform">
+                        <img src="vacation1.jpeg"
+                             onerror="this.onerror=null; this.src='https://placehold.co/200x200/050C17/00D2D3?text=PV';"
+                             alt="PUNTAVACATION Adventures & Tours Logo"
+                             class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <span class="font-display font-black italic text-xl sm:text-2xl tracking-tight text-white">
+                            PUNTA<span class="sunset-text">VACATION</span>
+                        </span>
+                        <p class="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-caribbean-400 uppercase -mt-1">
+                            Adventures & Tours
+                        </p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="text-sm font-semibold text-gray-200 hover:text-caribbean-400 transition-colors" data-i18n="nav_home">Inicio</a>
+                    <a href="#excursiones" class="text-sm font-semibold text-gray-200 hover:text-caribbean-400 transition-colors" data-i18n="nav_tours">Excursiones</a>
+                    <a href="#beneficios" class="text-sm font-semibold text-gray-200 hover:text-caribbean-400 transition-colors" data-i18n="nav_why">¿Por qué elegirnos?</a>
+                    <a href="#contacto" class="text-sm font-semibold text-gray-200 hover:text-caribbean-400 transition-colors" data-i18n="nav_contact">Contacto</a>
+                </nav>
+
+                <!-- Language Switcher & CTA -->
+                <div class="flex items-center gap-3">
+                    <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full bg-navy-800 border border-caribbean-500/40 text-xs font-bold text-caribbean-400 hover:bg-caribbean-500 hover:text-navy-900 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="langLabel">ES / EN</span>
+                    </button>
+
+                    <a href="https://wa.me/18496356026?text=Hola%20¡PUNTAVACATION!%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20sus%20excursiones%20en%20Punta%20Cana."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full sunset-bg text-navy-950 font-display font-extrabold text-sm shadow-lg hover:brightness-110 hover:scale-105 transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span data-i18n="nav_book">Reservar Ahora</span>
+                    </a>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl bg-navy-800 text-caribbean-400 hover:bg-navy-700">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-navy-950 border-b border-caribbean-500/20 px-4 pt-2 pb-6 space-y-3">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-base font-semibold hover:bg-navy-800 hover:text-caribbean-400" data-i18n="nav_home">Inicio</a>
+            <a href="#excursiones" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-base font-semibold hover:bg-navy-800 hover:text-caribbean-400" data-i18n="nav_tours">Excursiones</a>
+            <a href="#beneficios" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-base font-semibold hover:bg-navy-800 hover:text-caribbean-400" data-i18n="nav_why">¿Por qué elegirnos?</a>
+            <a href="#contacto" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-base font-semibold hover:bg-navy-800 hover:text-caribbean-400" data-i18n="nav_contact">Contacto</a>
+            <a href="https://wa.me/18496356026?text=Hola%20PUNTAVACATION!%20Me%20gustaria%20recibir%20informacion%20sobre%20sus%20excursiones%20en%20Punta%20Cana."
+               target="_blank"
+               rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 w-full py-3 rounded-xl sunset-bg text-navy-950 font-display font-extrabold text-base mt-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>WhatsApp: 849-635-6026</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+        <!-- Background Image with Gradient Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://lahaciendapark.com/wp-content/uploads/2025/04/pexels-pixabay-247447-1-1024x725.jpg"
+                 onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0A192F/00D2D3?text=Punta+Cana+Paradise';"
+                 alt="Playas paradisíacas de Punta Cana"
+                 class="w-full h-full object-cover object-center scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-900/90 to-navy-900/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-navy-950/80"></div>
+        </div>
+
+        <!-- Decorative Glowing Orbs -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-caribbean-500/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-10 w-80 h-80 bg-sunset-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Hero Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left" data-aos="fade-right" data-aos-duration="900">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-800/90 border border-caribbean-500/40 text-caribbean-400 text-xs sm:text-sm font-bold mb-6 shadow-lg">
+                        <i class="fa-solid fa-star text-sunset-400"></i>
+                        <span data-i18n="hero_badge">AGENCIA #1 DE AVENTURAS EN PUNTA CANA & BÁVARO</span>
+                    </div>
+
+                    <h1 class="font-display font-black italic text-4xl sm:text-6xl lg:text-7xl leading-tight tracking-tight mb-6">
+                        <span data-i18n="hero_title_1">VIVE LA MEJOR</span><br>
+                        <span class="sunset-text" data-i18n="hero_title_2">AVENTURA CARIBEÑA</span>
+                    </h1>
+
+                    <p class="text-gray-300 text-base sm:text-xl max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed" data-i18n="hero_subtitle">
+                        Descubre paraísos ocultos, adrenalina pura en buggies, fiestas en catamarán y la historia vibrante de República Dominicana. ¡Transporte incluido desde tu hotel!
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="https://wa.me/18496356026?text=Hola%20PUNTAVACATION!%20%F0%9F%8C%B4%20Quiero%20cotizar%20y%20reservar%20excursiones%20en%20Punta%20Cana."
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-display font-black text-base sm:text-lg shadow-xl shadow-green-500/25 hover:scale-105 transition-all">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            <span data-i18n="hero_cta_wa">Cotizar por WhatsApp</span>
+                        </a>
+
+                        <a href="#excursiones"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-navy-800/90 hover:bg-navy-700 border-2 border-caribbean-500 text-white font-display font-bold text-base sm:text-lg transition-all">
+                            <i class="fa-solid fa-compass text-caribbean-400"></i>
+                            <span data-i18n="hero_cta_tours">Explorar Tours</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="mt-10 pt-8 border-t border-white/10 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-display font-black text-2xl sm:text-3xl text-caribbean-400">+15</p>
+                            <p class="text-xs text-gray-400" data-i18n="stat_tours">Tours Exclusivos</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-black text-2xl sm:text-3xl text-sunset-400">100%</p>
+                            <p class="text-xs text-gray-400" data-i18n="stat_pickup">Recogida en Hotel</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-black text-2xl sm:text-3xl text-white">4.9 ★</p>
+                            <p class="text-xs text-gray-400" data-i18n="stat_reviews">Viajeros Felices</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Floating Logo Showcase -->
+                <div class="lg:col-span-5 flex justify-center" data-aos="zoom-in" data-aos-duration="1000">
+                    <div class="relative animate-float">
+                        <!-- Outer glowing ring -->
+                        <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-caribbean-500 via-sunset-500 to-caribbean-400 opacity-75 blur-xl animate-pulse"></div>
+
+                        <!-- Logo Container -->
+                        <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-black p-3 border-4 border-caribbean-500/80 shadow-2xl flex items-center justify-center overflow-hidden animate-glow">
+                            <img src="Logo punta cana vacation.jpeg"
+                                 onerror="this.onerror=null; this.src='vacation1.jpeg';"
+                                 alt="PUNTAVACATION Logo Oficial"
+                                 class="w-full h-full object-contain rounded-full">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE TOURS CATALOG ==================== -->
+    <section id="excursiones" class="py-20 bg-navy-950 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- Section Header -->
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <span class="text-caribbean-400 font-bold tracking-widest uppercase text-xs sm:text-sm" data-i18n="catalog_tag">CATÁLOGO DE EXPERIENCIAS</span>
+                <h2 class="font-display font-black italic text-3xl sm:text-5xl mt-2 mb-4">
+                    <span data-i18n="catalog_title_1">NUESTRAS</span> <span class="sunset-text" data-i18n="catalog_title_2">EXCURSIONES TOP</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base" data-i18n="catalog_desc">
+                    Selecciona tu aventura favorita y reserva al instante por WhatsApp con tarifas especiales para grupos, parejas y familias.
+                </p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="flex items-center justify-start sm:justify-center gap-3 overflow-x-auto no-scrollbar pb-4 mb-10" data-aos="fade-up" data-aos-delay="100">
+                <button onclick="filterTours('all')" data-filter="all" class="filter-btn active px-6 py-3 rounded-full font-display font-bold text-sm whitespace-nowrap transition-all bg-caribbean-500 text-navy-950 shadow-lg shadow-caribbean-500/30">
+                    <i class="fa-solid fa-layer-group mr-2"></i><span data-i18n="filter_all">Todas las Excursiones</span>
+                </button>
+                <button onclick="filterTours('acuatico')" data-filter="acuatico" class="filter-btn px-6 py-3 rounded-full font-display font-bold text-sm whitespace-nowrap transition-all bg-navy-800 text-gray-300 hover:bg-navy-700 border border-white/10">
+                    <i class="fa-solid fa-water mr-2 text-caribbean-400"></i><span data-i18n="filter_water">Acuático & Islas</span>
+                </button>
+                <button onclick="filterTours('aventura')" data-filter="aventura" class="filter-btn px-6 py-3 rounded-full font-display font-bold text-sm whitespace-nowrap transition-all bg-navy-800 text-gray-300 hover:bg-navy-700 border border-white/10">
+                    <i class="fa-solid fa-truck-monster mr-2 text-sunset-400"></i><span data-i18n="filter_adventure">Aventura & Adrenalina</span>
+                </button>
+                <button onclick="filterTours('cultura')" data-filter="cultura" class="filter-btn px-6 py-3 rounded-full font-display font-bold text-sm whitespace-nowrap transition-all bg-navy-800 text-gray-300 hover:bg-navy-700 border border-white/10">
+                    <i class="fa-solid fa-landmark mr-2 text-yellow-400"></i><span data-i18n="filter_culture">Cultura & Nightlife</span>
+                </button>
+            </div>
+
+            <!-- Tours Grid Container -->
+            <div id="toursGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-7">
+                <!-- Cards injected by JS -->
+            </div>
+
+            <!-- Custom Tour Banner -->
+            <div class="mt-16 rounded-3xl p-8 sm:p-10 bg-gradient-to-r from-navy-800 via-navy-700 to-navy-800 border border-caribbean-500/30 shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6" data-aos="fade-up">
+                <div class="flex items-center gap-5 text-center sm:text-left flex-col sm:flex-row">
+                    <div class="w-16 h-16 rounded-2xl sunset-bg flex items-center justify-center text-navy-950 text-3xl shrink-0 shadow-lg">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-black text-xl sm:text-2xl text-white" data-i18n="vip_banner_title">¿Buscas un Tour Privado, Yate de Lujo o Traslado VIP?</h3>
+                        <p class="text-gray-300 text-sm mt-1" data-i18n="vip_banner_desc">Armamos paquetes personalizados para cumpleaños, despedidas de soltero/a y grupos familiares en Punta Cana.</p>
+                    </div>
+                </div>
+                <a href="https://wa.me/18496356026?text=Hola%20PUNTAVACATION!%20Me%20interesa%20cotizar%20un%20Tour%20Privado%20o%20Paquete%20VIP%20en%20Punta%20Cana."
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="shrink-0 px-7 py-4 rounded-2xl bg-caribbean-500 hover:bg-caribbean-400 text-navy-950 font-display font-black text-sm sm:text-base transition-all shadow-lg flex items-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span data-i18n="vip_banner_cta">Solicitar Paquete VIP</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== WHY CHOOSE US ==================== -->
+    <section id="beneficios" class="py-20 bg-navy-900 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <span class="text-sunset-400 font-bold tracking-widest uppercase text-xs sm:text-sm" data-i18n="why_tag">CALIDAD GARANTIZADA</span>
+                <h2 class="font-display font-black italic text-3xl sm:text-5xl mt-2">
+                    <span data-i18n="why_title_1">¿POR QUÉ VIAJAR CON</span> <span class="text-caribbean-400">PUNTAVACATION?</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Feature 1 -->
+                <div class="glass-card rounded-3xl p-6 text-center group hover:border-caribbean-500 transition-all" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-caribbean-500/15 border border-caribbean-500/40 flex items-center justify-center text-caribbean-400 text-2xl group-hover:scale-110 group-hover:bg-caribbean-500 group-hover:text-navy-950 transition-all duration-300">
+                        <i class="fa-solid fa-van-shuttle"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-lg mb-2 text-white" data-i18n="feat1_title">Transporte Desde Tu Hotel</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="feat1_desc">
+                        Te recogemos y te llevamos de regreso cómodamente desde cualquier resort o Airbnb en Bávaro, Punta Cana, Uvero Alto y Cap Cana.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="glass-card rounded-3xl p-6 text-center group hover:border-sunset-500 transition-all" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-sunset-500/15 border border-sunset-500/40 flex items-center justify-center text-sunset-400 text-2xl group-hover:scale-110 group-hover:bg-sunset-500 group-hover:text-navy-950 transition-all duration-300">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-lg mb-2 text-white" data-i18n="feat2_title">Guías Locales Certificados</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="feat2_desc">
+                        ¡Diversión garantizada y cero preocupaciones! Nuestro equipo trae la mejor vibra para hacer de tu tour una experiencia verdaderamente inolvidable.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="glass-card rounded-3xl p-6 text-center group hover:border-caribbean-500 transition-all" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-green-500/15 border border-green-500/40 flex items-center justify-center text-green-400 text-2xl group-hover:scale-110 group-hover:bg-green-500 group-hover:text-navy-950 transition-all duration-300">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-lg mb-2 text-white" data-i18n="feat3_title">Atención VIP 24/7 por WhatsApp</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="feat3_desc">
+                        Reserva fácil, sin letras pequeñas y con asistencia directa antes, durante y después de tu excursión.
+                    </p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="glass-card rounded-3xl p-6 text-center group hover:border-caribbean-500 transition-all" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-caribbean-500/15 border border-caribbean-500/40 flex items-center justify-center text-caribbean-400 text-2xl group-hover:scale-110 group-hover:bg-caribbean-500 group-hover:text-navy-950 transition-all duration-300">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-display font-extrabold text-lg mb-2 text-white" data-i18n="feat4_title">Reserva Sin Adelantos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed" data-i18n="feat4_desc">
+                        Asegura tu cupo hoy sin pagar por adelantado. Confirma por WhatsApp y paga al coordinar o el día del tour, sin cargos ocultos.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="contacto" class="bg-navy-950 border-t border-caribbean-500/20 pt-16 pb-24 sm:pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-white/10">
+
+                <!-- Column 1: Logo & Info -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-16 h-16 rounded-full bg-black border-2 border-caribbean-500 overflow-hidden p-1">
+                            <img src="vacation1.jpeg"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/200x200/050C17/00D2D3?text=PV';"
+                                 alt="Logo PUNTAVACATION"
+                                 class="w-full h-full object-contain rounded-full">
+                        </div>
+                        <div>
+                            <h4 class="font-display font-black italic text-2xl">PUNTA<span class="sunset-text">VACATION</span></h4>
+                            <p class="text-xs font-bold tracking-widest text-caribbean-400">ADVENTURES & TOURS</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-sm" data-i18n="footer_about">
+                        Somos tu agencia de confianza en Bávaro y Punta Cana, República Dominicana. Nos encargamos de cada detalle de tu viaje con puntualidad,
+                        transparencia y atención personalizada, para que disfrutes el Caribe sin estrés y te lleves recuerdos verdaderamente inolvidables.
+                    </p>
+                </div>
+
+                <!-- Column 2: Popular Tours -->
+                <div class="text-center md:text-left">
+                    <h5 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4 text-caribbean-400" data-i18n="footer_popular">Excursiones Populares</h5>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#excursiones" class="hover:text-sunset-400 transition-colors">• Isla Saona Tour</a></li>
+                        <li><a href="#excursiones" class="hover:text-sunset-400 transition-colors">• Buggies & Cenote Excursión</a></li>
+                        <li><a href="#excursiones" class="hover:text-sunset-400 transition-colors">• Santo Domingo City Tour</a></li>
+                        <li><a href="#excursiones" class="hover:text-sunset-400 transition-colors">• Monkeyland</a></li>
+                        <li><a href="#excursiones" class="hover:text-sunset-400 transition-colors">• Party en Catamaran</a></li>
+                        <li><a href="#excursiones" class="hover:text-sunset-400 transition-colors">• Parasailing Punta Cana</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Direct Contact -->
+                <div class="text-center md:text-left">
+                    <h5 class="font-display font-bold text-white uppercase tracking-wider text-sm mb-4 text-sunset-400" data-i18n="footer_contact">Reservas Directas</h5>
+                    <div class="space-y-3 text-sm text-gray-300">
+                        <p class="flex items-center justify-center md:justify-start gap-3">
+                            <i class="fa-solid fa-location-dot text-caribbean-400"></i>
+                            <span>Bávaro, Punta Cana, República Dominicana</span>
+                        </p>
+                        <p class="flex items-center justify-center md:justify-start gap-3">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                            <a href="https://wa.me/18496356026" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-green-400 transition-colors">
+                                SOPORTE DIRECTO.
+                            </a>
+                        </p>
+                        <p class="flex items-center justify-center md:justify-start gap-3">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                            <a href="https://wa.me/18297676894" target="_blank" rel="noopener noreferrer" class="font-bold text-white hover:text-green-400 transition-colors">
+                                CEO: JOHAN REYES.
+                            </a>
+                        </p>
+                    </div>
+
+                    <a href="https://wa.me/18496356026?text=Hola%20PUNTAVACATION!%20Quiero%20informaci%C3%B3n%20para%20reservar%20una%20excursi%C3%B3n."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="mt-5 inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-display font-black text-sm transition-all">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span data-i18n="footer_wa_btn">Chatear en WhatsApp</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="pt-8 text-center text-xs text-gray-500">
+                <p>&copy; 2026 <strong class="text-gray-300">PUNTAVACATION ADVENTURES & TOURS</strong>. Todos los derechos reservados. Punta Cana, RD 🇩🇴</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a href="https://wa.me/18496356026?text=Hola%20PUNTAVACATION!%20%F0%9F%8C%B4%20Estoy%20en%20su%20p%C3%A1gina%20web%20y%20quiero%20reservar%20una%20excursi%C3%B3n."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp al 849-635-6026"
+       class="fixed bottom-5 right-5 z-50 flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 px-4 py-3.5 sm:px-5 sm:py-4 rounded-full shadow-2xl animate-wa transition-transform hover:scale-105 group">
+        <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+        <div class="text-left">
+            <span class="block text-[10px] font-bold uppercase tracking-wider leading-none opacity-80" data-i18n="float_wa_sub">Reservas 24/7</span>
+            <span class="block font-display font-black text-xs sm:text-sm leading-tight">849-635-6026</span>
+        </div>
+    </a>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Application Logic -->
+    <script>
+        AOS.init({
+            once: true,
+            offset: 60
+        });
+
+        let currentLang = 'es';
+        let currentCategory = 'all';
+        const WA_NUMBER = '18496356026';
+
+        const toursData = [
+            {
+                id: 'saona',
+                category: 'acuatico',
+                badge_es: 'MÁS VENDIDO',
+                badge_en: 'BEST SELLER',
+                badgeColor: 'bg-sunset-500 text-navy-950',
+                title_es: 'Isla Saona Tour',
+                title_en: 'Saona Island Tour',
+                subtitle_es: 'Catamarán & Lancha Rápida',
+                subtitle_en: 'Catamaran & Speedboat',
+                duration_es: 'Día Completo (9 hrs)',
+                duration_en: 'Full Day (9 hrs)',
+                price_es: 'Desde $70 USD',
+                price_en: 'From $70 USD',
+                image: 'saona.jpg',
+                includes_es: [
+                    'Traslado ida y vuelta.',
+                    'Catamarán con fiesta y lancha rápida.',
+                    'Almuerzo Buffet + Open Bar',
+                    'Baño en la Piscina Natural del Caribe',
+                    'Guía turístico y entradas incluidas'
+                ],
+                includes_en: [
+                    'Round-trip transportation.',
+                    'Catamaran with party and speedboat.',
+                    'Buffet lunch + Open bar.',
+                    'Swim in the Caribbean Natural Pool.',
+                    'Tour guide and entrance fees included.'
+                ]
+            },
+            {
+                id: 'buggies',
+                category: 'aventura',
+                badge_es: 'ADRENALINA',
+                badge_en: 'ADRENALINE',
+                badgeColor: 'bg-caribbean-500 text-navy-950',
+                title_es: 'Excursión Buggies + Cenote',
+                title_en: 'Buggies & Cenote Excursion',
+                subtitle_es: 'Ruta Todo Terreno + Playa Macao',
+                subtitle_en: 'Off-Road Trail + Macao Beach',
+                duration_es: 'Medio Día (4 hrs)',
+                duration_en: 'Half Day (4 hrs)',
+                price_es: 'Desde $75 USD',
+                price_en: 'From $75 USD',
+                image: 'buggies.jpg',
+                includes_es: [
+                    'Transporte ida y vuelta.',
+                    'Guía turístico acompañante.',
+                    'Parada en Playa Macao + Cenote.',
+                    'Degustación Café & Cacao.'
+                ],
+                includes_en: [
+                    'Round-trip transportation.',
+                    'Accompanying tour guide.',
+                    'Stop at Macao Beach + Cenote.',
+                    'Coffee & Cacao tasting.'
+                ]
+            },
+            {
+                id: 'santodomingo',
+                category: 'cultura',
+                badge_es: 'HISTORIA',
+                badge_en: 'HISTORY',
+                badgeColor: 'bg-yellow-400 text-navy-950',
+                title_es: 'Recorrido por Santo Domingo',
+                title_en: 'Santo Domingo City Tour',
+                subtitle_es: 'Zona Colonial & Los Tres Ojos',
+                subtitle_en: 'Colonial Zone & Three Eyes Cave',
+                duration_es: 'Día Completo (10 hrs)',
+                duration_en: 'Full Day (10 hrs)',
+                price_es: 'Desde $90 USD',
+                price_en: 'From $90 USD',
+                image: 'https://es.godominicanrepublic.com/_next/image?url=https%3A%2F%2Fd2wsgnpmkga52i.cloudfront.net%2Fassets%2Fmedia%2FZ-bp8XdAxsiBwEqy_DROM3-AvWinstonChurchill%25252CSantoDomingo-3.jpg&w=3840&q=75',
+                includes_es: [
+                    'Transporte ida y vuelta y guía turístico',
+                    'Almuerzo típico y entradas incluidas',
+                    'Recorrido por varios lugares famosos',
+                    'Vistas panorámicas y tiempo para compras'
+                ],
+                includes_en: [
+                    'Round-trip transportation and tour guide',
+                    'Typical lunch and entrance fees included',
+                    'Tour of several famous landmarks',
+                    'Panoramic views and time for shopping'
+                ]
+            },
+            {
+                id: 'zipline',
+                category: 'aventura',
+                badge_es: 'FAMILIAR',
+                badge_en: 'FAMILY FUN',
+                badgeColor: 'bg-green-400 text-navy-950',
+                title_es: 'Monkeyland',
+                title_en: 'Monkeyland',
+                subtitle_es: 'Tirolinas + Monos Ardilla',
+                subtitle_en: 'Canopy Ziplines + Squirrel Monkeys',
+                duration_es: 'Medio Día (5 hrs)',
+                duration_en: 'Half Day (5 hrs)',
+                price_es: 'Desde $85 USD',
+                price_en: 'From $85 USD',
+                image: 'https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=800&q=80',
+                includes_es: [
+                    'Transporte ida y vuelta desde el hotel',
+                    'Guía turístico acompañante',
+                    'Entrada e interacción con los monos ardilla (45 min)',
+                    'Visita a la Casa del Coco, café y cacao',
+                    'Degustación de frutas frescas, café, chocolate y mamajuana',
+                    'Recorrido por el jardín botánico y casa típica'
+                ],
+                includes_en: [
+                    'Round-trip hotel transportation',
+                    'Accompanying tour guide',
+                    'Admission and interaction with squirrel monkeys (45 min)',
+                    'Visit to the Coconut House, coffee, and cacao',
+                    'Tasting of fresh fruits, coffee, chocolate, and mamajuana',
+                    'Tour of the botanical garden and typical house'
+                ]
+            },
+            {
+                id: 'catamaran+snorkeling',
+                category: 'acuatico',
+                badge_es: 'PARAÍSO',
+                badge_en: 'PARADISE',
+                badgeColor: 'bg-caribbean-400 text-navy-950',
+                title_es: 'Catamaran + Snorkeling',
+                title_en: 'Catamaran + Snorkeling',
+                subtitle_es: 'VIDA MARINA & PLAYAS',
+                subtitle_en: 'MARINE LIFE & BEACHES',
+                duration_es: '3.5 Horas',
+                duration_en: '3.5 Hours',
+                price_es: 'Desde $55 USD',
+                price_en: 'From $55 USD',
+                image: 'https://static-resources-elementor.mirai.com/wp-content/uploads/sites/1905/1.-Caribe-Snorkel-donde-1.webp',
+                includes_es: [
+                    'Transporte ida y vuelta desde el hotel',
+                    'Paseo en catamarán o lancha',
+                    'Equipo completo de snorkel',
+                    'Guía certificado',
+                    'Parada en arrecife de coral',
+                    'Barra libre nacional',
+                    'Snacks ligeros y frutas tropicales',
+                    'Música y animación a bordo'
+                ],
+                includes_en: [
+                    'Round-trip hotel transportation',
+                    'Catamaran or boat cruise',
+                    'Full snorkeling gear',
+                    'Certified guide',
+                    'Coral reef snorkeling stop',
+                    'Open domestic bar',
+                    'Light snacks and tropical fruits',
+                    'Onboard music and entertainment'
+                ]
+            },
+            {
+                id: 'partyboat',
+                category: 'acuatico',
+                badge_es: 'FIESTA VIP',
+                badge_en: 'VIP PARTY',
+                badgeColor: 'bg-purple-500 text-white',
+                title_es: 'Party en Catamaran',
+                title_en: 'Party Boat',
+                subtitle_es: 'Catamarán de Fiesta en Bávaro',
+                subtitle_en: 'Bávaro Fiesta Catamaran',
+                duration_es: '4.5 Horas',
+                duration_en: '4.5 Hours',
+                price_es: 'Desde $69 USD',
+                price_en: 'From $69 USD',
+                image: 'https://hispaniolaaquaticadventures.com/fotos/party-boat-punta-cana.webp',
+                includes_es: [
+                    'Transporte ida y vuelta desde el hotel',
+                    'Paseo en catamarán por la costa de Bávaro',
+                    'Barra libre de bebidas nacionales e internacionales',
+                    'Visita a la piscina natural (banco de arena)',
+                    'DJ en vivo, animación y snacks tropicales'
+                ],
+                includes_en: [
+                    'Round-trip hotel transportation',
+                    'Catamaran cruise along the Bávaro coast',
+                    'Open bar with national and international drinks',
+                    'Visit to the natural pool (sandbar)',
+                    'Live DJ, onboard entertainment, and tropical snacks'
+                ]
+            },
+            {
+                id: 'catalina',
+                category: 'acuatico',
+                badge_es: 'PARAÍSO',
+                badge_en: 'PARADISE',
+                badgeColor: 'bg-caribbean-400 text-navy-950',
+                title_es: 'Isla Catalina + Snorkeling',
+                title_en: 'Catalina Island + Snorkeling',
+                subtitle_es: 'Arrecife "El Muro" + Playa VIP',
+                subtitle_en: '"The Wall" Reef + VIP Beach',
+                duration_es: 'Día Completo (8.5 hrs)',
+                duration_en: 'Full Day (8.5 hrs)',
+                price_es: 'Desde $75 USD',
+                price_en: 'From $75 USD',
+                image: 'https://aneudytour.com/wp-content/uploads/2024/05/Isla-Catalina-Punta-Cana.jpg',
+                includes_es: [
+                    'Transporte ida y vuelta desde el hotel',
+                    'Paseo en catamarán o lancha',
+                    'Snorkel en arrecife con equipo incluido',
+                    'Almuerzo buffet y barra libre en la playa',
+                    'Tiempo libre con tumbonas',
+                    'Guía y entrada al Parque Nacional'
+                ],
+                includes_en: [
+                    'Round-trip hotel transportation',
+                    'Catamaran or boat ride',
+                    'Reef snorkeling with equipment included',
+                    'Buffet lunch and open bar on the beach',
+                    'Free beach time with sun loungers',
+                    'Guide and National Park admission'
+                ]
+            },
+            {
+                id: 'cocobongo',
+                category: 'cultura',
+                badge_es: 'NOCHE ÉPICA',
+                badge_en: 'EPIC NIGHT',
+                badgeColor: 'bg-pink-500 text-white',
+                title_es: 'Coco Bongo Party',
+                title_en: 'Coco Bongo Nightlife',
+                subtitle_es: 'Show Acrobático & Discoteca',
+                subtitle_en: 'Acrobatic Show & Nightclub',
+                duration_es: 'Nocturno (5 hrs)',
+                duration_en: 'Night Show (5 hrs)',
+                price_es: 'Desde $85 USD',
+                price_en: 'From $85 USD',
+                image: 'https://cdn.cocobongo.app/images/venues/jpeg/1200/coco-bongo-punta-cana.jpeg',
+                includes_es: [
+                    'Transporte ida y vuelta desde el hotel',
+                    'Entrada a Coco Bongo Punta Cana',
+                    'Acceso a todos los espectáculos y shows en vivo',
+                    'Barra libre de bebidas',
+                    '1 snack por persona'
+                ],
+                includes_en: [
+                    'Round-trip hotel transportation',
+                    'Admission to Coco Bongo Punta Cana',
+                    'Access to all live shows and performances',
+                    'Unlimited open bar',
+                    '1 snack per person'
+                ]
+            },
+            {
+                id: 'parasailing',
+                category: 'acuatico',
+                badge_es: 'VISTAS AÉREAS',
+                badge_en: 'AERIAL VIEWS',
+                badgeColor: 'bg-sunset-400 text-navy-950',
+                title_es: 'Parasailing Punta Cana',
+                title_en: 'Parasailing Punta Cana',
+                subtitle_es: 'Vuelo en Paracaídas sobre el Mar',
+                subtitle_en: 'Parachute Flight Over the Ocean',
+                duration_es: '2 Horas Total',
+                duration_en: '2 Hours Total',
+                price_es: 'Consultar tarifa',
+                price_en: 'Ask for rate',
+                image: 'https://www.pelago.com/img/products/DO-Dominican%20Republic/parasailing-vip-from-punta-cana/1c590490-258d-416e-98a9-fb61ca0b450d_parasailing-vip-from-punta-cana.jpg',
+                includes_es: [
+                    'Transporte ida y vuelta',
+                    'Traslado en lancha desde la playa hasta la zona de vuelo',
+                    'Vuelo en paracaídas (de 8 a 15 minutos)',
+                    'Chaleco salvavidas, arnés y equipo de seguridad',
+                    'Instrucciones previas y asistencia de la tripulación'
+                ],
+                includes_en: [
+                    'Round-trip hotel transportation',
+                    'Speedboat transfer from the beach to the flight zone',
+                    'Parasailing flight (8 to 15 minutes)',
+                    'Life jacket, harness, and safety equipment',
+                    'Pre-flight safety briefing and crew assistance'
+                ]
+            }
+        ];
+
+        const i18n = {
+            es: {
+                nav_home: 'Inicio',
+                nav_tours: 'Excursiones',
+                nav_why: '¿Por qué elegirnos?',
+                nav_contact: 'Contacto',
+                nav_book: 'Reservar Ahora',
+                hero_badge: 'AGENCIA #1 DE AVENTURAS EN PUNTA CANA & BÁVARO',
+                hero_title_1: 'VIVE LA MEJOR',
+                hero_title_2: 'AVENTURA CARIBEÑA',
+                hero_subtitle: 'Descubre paraísos ocultos, adrenalina pura en buggies, fiestas en catamarán y la historia vibrante de República Dominicana. ¡Transporte incluido desde tu hotel!',
+                hero_cta_wa: 'Cotizar por WhatsApp',
+                hero_cta_tours: 'Explorar Tours',
+                stat_tours: 'Tours Exclusivos',
+                stat_pickup: 'Recogida en Hotel',
+                stat_reviews: 'Viajeros Felices',
+                catalog_tag: 'CATÁLOGO DE EXPERIENCIAS',
+                catalog_title_1: 'NUESTRAS',
+                catalog_title_2: 'EXCURSIONES TOP',
+                catalog_desc: 'Selecciona tu aventura favorita y reserva al instante por WhatsApp con tarifas especiales para grupos, parejas y familias.',
+                filter_all: 'Todas las Excursiones',
+                filter_water: 'Acuático & Islas',
+                filter_adventure: 'Aventura & Adrenalina',
+                filter_culture: 'Cultura & Nightlife',
+                vip_banner_title: '¿Buscas un Tour Privado, Yate de Lujo o Traslado VIP?',
+                vip_banner_desc: 'Armamos paquetes personalizados para cumpleaños, despedidas de soltero/a y grupos familiares en Punta Cana.',
+                vip_banner_cta: 'Solicitar Paquete VIP',
+                why_tag: 'CALIDAD GARANTIZADA',
+                why_title_1: '¿POR QUÉ VIAJAR CON',
+                feat1_title: 'Transporte Desde Tu Hotel',
+                feat1_desc: 'Te recogemos y te llevamos de regreso cómodamente desde cualquier resort o Airbnb en Bávaro, Punta Cana, Uvero Alto y Cap Cana.',
+                feat2_title: 'Guías Locales Certificados',
+                feat2_desc: '¡Diversión garantizada y cero preocupaciones! Nuestro equipo trae la mejor vibra para hacer de tu tour una experiencia verdaderamente inolvidable.',
+                feat3_title: 'Atención VIP 24/7 por WhatsApp',
+                feat3_desc: 'Reserva fácil, sin letras pequeñas y con asistencia directa antes, durante y después de tu excursión.',
+                feat4_title: 'Reserva Sin Adelantos',
+                feat4_desc: 'Asegura tu cupo hoy sin pagar por adelantado. Confirma por WhatsApp y paga al coordinar o el día del tour, sin cargos ocultos.',
+                footer_about: 'Somos tu agencia de confianza en Bávaro y Punta Cana, República Dominicana. Nos encargamos de cada detalle de tu viaje con puntualidad, transparencia y atención personalizada, para que disfrutes el Caribe sin estrés y te lleves recuerdos verdaderamente inolvidables.',
+                footer_popular: 'Excursiones Populares',
+                footer_contact: 'Reservas Directas',
+                footer_wa_btn: 'Chatear en WhatsApp',
+                float_wa_sub: 'Reservas 24/7',
+                card_btn: 'Reservar por WhatsApp'
+            },
+            en: {
+                nav_home: 'Home',
+                nav_tours: 'Excursions',
+                nav_why: 'Why Choose Us?',
+                nav_contact: 'Contact',
+                nav_book: 'Book Now',
+                hero_badge: '#1 ADVENTURE AGENCY IN PUNTA CANA & BÁVARO',
+                hero_title_1: 'LIVE THE ULTIMATE',
+                hero_title_2: 'CARIBBEAN ADVENTURE',
+                hero_subtitle: 'Discover hidden paradises, pure buggy adrenaline, catamaran parties, and the vibrant history of the Dominican Republic. Hotel pickup included!',
+                hero_cta_wa: 'Quote on WhatsApp',
+                hero_cta_tours: 'Explore Tours',
+                stat_tours: 'Exclusive Tours',
+                stat_pickup: 'Hotel Pickup',
+                stat_reviews: 'Happy Travelers',
+                catalog_tag: 'EXPERIENCES CATALOG',
+                catalog_title_1: 'OUR TOP',
+                catalog_title_2: 'PUNTA CANA TOURS',
+                catalog_desc: 'Select your favorite adventure and book instantly via WhatsApp with special rates for groups, couples, and families.',
+                filter_all: 'All Excursions',
+                filter_water: 'Water & Islands',
+                filter_adventure: 'Adventure & Adrenaline',
+                filter_culture: 'Culture & Nightlife',
+                vip_banner_title: 'Looking for a Private Tour, Luxury Yacht, or VIP Transfer?',
+                vip_banner_desc: 'We create custom packages for birthdays, bachelor/bachelorette parties, and family groups in Punta Cana.',
+                vip_banner_cta: 'Request VIP Package',
+                why_tag: 'GUARANTEED QUALITY',
+                why_title_1: 'WHY TRAVEL WITH',
+                feat1_title: 'Roundtrip Hotel Pickup',
+                feat1_desc: 'We pick you up and drop you off comfortably from any resort or Airbnb in Bávaro, Punta Cana, Uvero Alto, and Cap Cana.',
+                feat2_title: 'Certified Local Guides',
+                feat2_desc: 'Guaranteed fun and zero worries! Our team brings the best vibes to make your tour a truly unforgettable experience.',
+                feat3_title: '24/7 VIP WhatsApp Support',
+                feat3_desc: 'Easy booking, no hidden fees, and direct assistance before, during, and after your tour.',
+                feat4_title: 'No Upfront Deposit Required',
+                feat4_desc: 'Lock in your spot today without paying in advance. Confirm on WhatsApp and pay when coordinating or on tour day, with no hidden fees.',
+                footer_about: 'We are your trusted agency in Bávaro and Punta Cana, Dominican Republic. We take care of every detail of your trip with punctuality, transparency, and personalized service, so you can enjoy the Caribbean stress-free and take home truly unforgettable memories.',
+                footer_popular: 'Popular Excursions',
+                footer_contact: 'Direct Bookings',
+                footer_wa_btn: 'Chat on WhatsApp',
+                float_wa_sub: '24/7 Booking',
+                card_btn: 'Book via WhatsApp'
+            }
+        };
+
+        function renderTours() {
+            const grid = document.getElementById('toursGrid');
+            const filtered = currentCategory === 'all'
+                ? toursData
+                : toursData.filter(t => t.category === currentCategory);
+
+            grid.innerHTML = filtered.map((tour, index) => {
+                const title = currentLang === 'es' ? tour.title_es : tour.title_en;
+                const subtitle = currentLang === 'es' ? tour.subtitle_es : tour.subtitle_en;
+                const badge = currentLang === 'es' ? tour.badge_es : tour.badge_en;
+                const duration = currentLang === 'es' ? tour.duration_es : tour.duration_en;
+                const price = currentLang === 'es' ? tour.price_es : tour.price_en;
+                const includes = currentLang === 'es' ? tour.includes_es : tour.includes_en;
+                const btnText = i18n[currentLang].card_btn;
+
+                const waText = currentLang === 'es'
+                    ? `Hola PUNTAVACATION! Me interesa reservar la excursión: *${tour.title_es}*. ¿Me pueden dar disponibilidad y tarifa?`
+                    : `Hello PUNTAVACATION! I would like to book the excursion: *${tour.title_en}*. Could you share availability and rates?`;
+
+                const waLink = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(waText)}`;
+
+                return `
+                    <article class="tour-card glass-card rounded-3xl overflow-hidden flex flex-col justify-between group" data-aos="fade-up" data-aos-delay="${(index % 4) * 80}">
+                        <div>
+                            <div class="relative h-52 overflow-hidden">
+                                <img src="${tour.image}"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/600x400/112240/00D2D3?text=${encodeURIComponent(title)}';"
+                                     alt="${title}"
+                                     class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-transparent"></div>
+
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-display font-black uppercase tracking-wider shadow-md ${tour.badgeColor}">
+                                    ${badge}
+                                </span>
+
+                                <span class="absolute bottom-3 left-3 px-3 py-1 rounded-lg bg-navy-950/85 backdrop-blur-sm text-xs font-semibold text-caribbean-400 flex items-center gap-1.5 border border-caribbean-500/30">
+                                    <i class="fa-regular fa-clock"></i> ${duration}
+                                </span>
+                            </div>
+
+                            <div class="p-5">
+                                <p class="text-xs font-bold text-sunset-400 uppercase tracking-wider mb-1">${subtitle}</p>
+                                <h3 class="font-display font-black text-xl text-white group-hover:text-caribbean-400 transition-colors mb-3">
+                                    ${title}
+                                </h3>
+
+                                <ul class="space-y-2 mb-5">
+                                    ${includes.map(item => `
+                                        <li class="flex items-start gap-2 text-xs text-gray-300">
+                                            <i class="fa-solid fa-circle-check text-caribbean-400 mt-0.5 shrink-0"></i>
+                                            <span>${item}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="px-5 pb-5 pt-3 border-t border-white/10">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs text-gray-400">${currentLang === 'es' ? 'Tarifa estimada' : 'Estimated rate'}</span>
+                                <span class="font-display font-black text-base text-sunset-400">${price}</span>
+                            </div>
+
+                            <a href="${waLink}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-navy-950 font-display font-black text-sm flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 transition-all hover:scale-[1.02]">
+                                <i class="fa-brands fa-whatsapp text-lg"></i>
+                                <span>${btnText}</span>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterTours(category) {
+            currentCategory = category;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.remove('bg-navy-800', 'text-gray-300', 'border', 'border-white/10');
+                    btn.classList.add('bg-caribbean-500', 'text-navy-950', 'shadow-lg', 'shadow-caribbean-500/30');
+                } else {
+                    btn.classList.add('bg-navy-800', 'text-gray-300', 'border', 'border-white/10');
+                    btn.classList.remove('bg-caribbean-500', 'text-navy-950', 'shadow-lg', 'shadow-caribbean-500/30');
+                }
+            });
+
+            renderTours();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'es' ? 'en' : 'es';
+            document.getElementById('langLabel').textContent = currentLang === 'es' ? 'ES / EN' : 'EN / ES';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[currentLang][key]) {
+                    el.textContent = i18n[currentLang][key];
+                }
+            });
+
+            renderTours();
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTours();
+        });
+    </script>
+
+    <!-- INICIO: Botón Superior Modo Claro/Oscuro (Nitidez 4K) -->
+    <style>
+      #boton-modo-flotante {
+        position: fixed;
+        top: 16px;
+        right: 25px;
+        z-index: 99999;
+        background-color: #ffffff;
+        color: #1e293b;
+        border: 1px solid #cbd5e1;
+        border-radius: 50%;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        transition: transform 0.2s;
+      }
+      #boton-modo-flotante:hover {
+        transform: scale(1.1);
+      }
+      html.modo-oscuro-activo {
+        filter: invert(96%) hue-rotate(180deg) contrast(106%) brightness(98%);
+      }
+      html.modo-oscuro-activo img,
+      html.modo-oscuro-activo video,
+      html.modo-oscuro-activo iframe,
+      html.modo-oscuro-activo [style*="background-image"] {
+        filter: invert(100%) hue-rotate(180deg) contrast(102%) saturate(110%);
+      }
+    </style>
+
+    <button id="boton-modo-flotante" title="Cambiar tema">🌙</button>
+
+    <script>
+      (function() {
+        const btn = document.getElementById('boton-modo-flotante');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('modoOscuro') === 'si') {
+          html.classList.add('modo-oscuro-activo');
+          btn.textContent = '☀️';
+        }
+
+        btn.addEventListener('click', function() {
+          html.classList.toggle('modo-oscuro-activo');
+          const activo = html.classList.contains('modo-oscuro-activo');
+          btn.textContent = activo ? '☀️' : '🌙';
+          localStorage.setItem('modoOscuro', activo ? 'si' : 'no');
+        });
+      })();
+    </script>
+    <!-- FIN: Botón Superior Modo Claro/Oscuro -->
+</body>
+</html>
