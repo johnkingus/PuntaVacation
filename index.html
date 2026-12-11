@@ -1008,6 +1008,18 @@
       html.modo-oscuro-activo [style*="background-image"] {
         filter: invert(100%) hue-rotate(180deg) contrast(102%) saturate(110%);
       }
+        #boton-modo-flotante {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: #1e293b;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+}
     </style>
 
     <button id="boton-modo-flotante" title="Cambiar tema">🌙</button>
