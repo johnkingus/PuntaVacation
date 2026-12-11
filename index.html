@@ -1037,7 +1037,7 @@
         btn.addEventListener('click', function() {
           html.classList.toggle('modo-oscuro-activo');
           const activo = html.classList.contains('modo-oscuro-activo');
-          btn.textContent = activo ? '☀️' : '🌙';
+          btn.textContent = activo ? '🌙' : '☀️';
           localStorage.setItem('modoOscuro', activo ? 'si' : 'no');
         });
       })();
